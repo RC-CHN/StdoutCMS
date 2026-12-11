@@ -123,8 +123,11 @@ onUnmounted(() => window.removeEventListener('keydown', onEscape))
 
 /* ---- 侧边栏 ---- */
 .sidebar {
-  width: 220px;
-  min-width: 220px;
+  /* Reserve the longest prompt plus padding and room for vertical scrolling. */
+  font-size: 0.82rem;
+  width: calc(26ch + 3.25rem);
+  max-width: 36%;
+  flex-shrink: 0;
   border-right: 2px solid var(--border);
   background: var(--bg);
   transition: transform 0.2s;
@@ -136,6 +139,7 @@ onUnmounted(() => window.removeEventListener('keydown', onEscape))
   top: var(--header-height);
   max-height: calc(100dvh - var(--header-height));
   overflow-y: auto;
+  overflow-wrap: anywhere;
 }
 
 /* ---- 主内容 ---- */
@@ -150,7 +154,6 @@ onUnmounted(() => window.removeEventListener('keydown', onEscape))
 .prompt-line {
   font-weight: bold;
   margin-bottom: 1rem;
-  font-size: 0.82rem;
   line-height: 1.5;
 }
 .prompt-path { color: var(--fg); }
@@ -165,6 +168,7 @@ onUnmounted(() => window.removeEventListener('keydown', onEscape))
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;
+    max-width: 85vw;
     top: 0;
     left: 0;
     bottom: 0;
